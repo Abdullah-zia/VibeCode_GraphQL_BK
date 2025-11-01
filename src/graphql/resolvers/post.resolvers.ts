@@ -250,9 +250,8 @@ export const postResolvers = {
   Post: {
     author: async (parent: any, _: any, context: Context) => {
       // If author is already loaded (from include), return it
-      if (parent.author) {
-        return parent.author;
-      }
+      if (parent.author) return parent.author;
+
       // Otherwise use DataLoader to batch fetch
       return await context.loaders.userLoader.load(parent.authorId);
     },
